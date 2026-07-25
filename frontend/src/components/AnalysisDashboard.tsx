@@ -115,6 +115,49 @@ export default function AnalysisDashboard({ analysis, filename }: Props) {
           </div>
         </div>
       )}
+      {/* Correlation Matrix */}
+      {Object.keys(analysis.correlation).length > 0 && (
+        <div className="section">
+          <h3>Correlation Matrix</h3>
+          <div className="table-wrapper">
+            <table className="summary-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  {Object.keys(analysis.correlation).map(col => (
+                    <th key={col}>{col}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(analysis.correlation).map(([row, values]: any) => (
+                  <tr key={row}>
+                    <td><strong>{row}</strong></td>
+                    {Object.entries(values).map(([col, val]: any) => {
+                      const abs = Math.abs(val);
+                      const bg = val === 1
+                        ? "#1B3A6B"
+                        : abs > 0.7
+                        ? "#2E6B9E"
+                        : abs > 0.4
+                        ? "#93C5FD"
+                        : abs > 0.2
+                        ? "#DBEAFE"
+                        : "#f8fafc";
+                      const color = abs > 0.4 ? "white" : "#334155";
+                      return (
+                        <td key={col} style={{ background: bg, color, textAlign: "center", fontWeight: 500 }}>
+                          {val.toFixed(2)}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       <div className="section">
         <h3>Missing Values</h3>

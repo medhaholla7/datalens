@@ -1,7 +1,8 @@
 import { useState } from "react";
 import axios from "axios";
 import { Upload, FileText, AlertCircle, CheckCircle } from "lucide-react";
-import AnalysisDashboard from "./components/AnalysisDashboard";
+import { lazy, Suspense } from "react";
+const AnalysisDashboard = lazy(() => import("./components/AnalysisDashboard"));
 import "./App.css";
 
 const API_URL = "http://localhost:8000";
@@ -91,7 +92,9 @@ export default function App() {
           </div>
         </div>
         {analysis && filename && (
-          <AnalysisDashboard analysis={analysis} filename={filename} />
+          <Suspense fallback={<p style={{ textAlign: "center", color: "#64748b" }}>Loading dashboard...</p>}>
+            <AnalysisDashboard analysis={analysis} filename={filename} />
+          </Suspense>
         )}
       </main>
     </div>

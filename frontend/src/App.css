@@ -182,3 +182,17 @@
     border-right-color: var(--border);
   }
 }
+
+
+/* Mobile viewport fixes */
+@media (max-width: 480px) {
+  .main { padding: 1rem; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .charts-grid { grid-template-columns: 1fr; }
+  .summary-table { font-size: 0.75rem; }
+  .summary-table th, .summary-table td { padding: 0.4rem 0.5rem; }
+}
+
+html, body { overflow-x: hidden; max-width: 100%; }
+.table-wrapper { max-width: 100%; -webkit-overflow-scrolling: touch; }
+.dashboard, .upload-card { max-width: 100%; box-sizing: border-box; }

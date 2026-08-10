@@ -22,7 +22,7 @@ export default function AnalysisDashboard({ analysis, filename }: Props) {
           <div className="stat-label">Columns</div>
         </div>
         <div className="stat-card">
-          <div className="stat-value">{Object.values(missing_values).reduce((a: any, b: any) => a + b, 0).toString()}</div>
+          <div className="stat-value">{(Object.values(missing_values) as number[]).reduce((a, b) => a + b, 0)}</div>
           <div className="stat-label">Missing Values</div>
         </div>
         <div className="stat-card">
